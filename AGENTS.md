@@ -1,29 +1,30 @@
 # AGENTS.md — the Dynamic Agents gates workspace
 
-The gates half of the system: the service agents talk *through*, and the wire
-contract that keeps it and the agent runtime from drifting apart.
+The gates half of the system: the foundation a gate is built on, the
+capabilities a gate composes, and the wire contract that keeps a gate and
+the agent runtime from drifting apart.
 
 | repo | what it is |
 | ---- | ---------- |
 | [`g2a-protocol`](g2a-protocol/AGENTS.md) | the gatekeeper↔agent wire contract: constants and pure functions, no dependencies |
-| [`slack-gatekeeper`](slack-gatekeeper/AGENTS.md) | the Slack-anchored gatekeeper — routing, registration, the A2A crossing, and its built-in agents |
+| [`gates-core`](gates-core/README.md) | the mandatory foundation: the channel-agnostic gate machinery on Cloudflare Workers. Not started yet: a README and a license |
+| [`gates-plugins`](gates-plugins/README.md) | optional composable capabilities for a gate. Not started yet, like `gates-core` |
+| [`create-dynamicagents`](create-dynamicagents/AGENTS.md) | the CLI behind `npm create dynamicagents`, which scaffolds gates, leaders and agents |
 
-`slack-gatekeeper` hosts its built-in agents — admin and onboarding — on
-`@dynamicagents/core`, as core tenants in its own Worker. It still **calls them
-through core's A2A edge exactly as it calls a remote agent**: the same gatekeeper
-token, the same push callback to `/a2a/notifications`, only handed over in-process.
-So `@dynamicagents/g2a-protocol` stays the one coupling on the wire, built-in or
-remote, and every rule in it — no dependencies above all — holds for the same reason
-as before: both sides of every crossing depend on it.
+`g2a-protocol` is the one coupling between a gate and an agent, and every
+rule in it — no dependencies above all — holds because both sides of every
+crossing depend on it. The agent side lives in a separate workspace
+([`dev-agents`](https://github.com/dynamicagents/dev-agents): `agents-core`,
+`agents-plugins`). `g2a-protocol` and `create-dynamicagents` are submodules of
+both, pinned independently — each workspace records what was green for its own
+side, so the two pins may legitimately differ.
 
-Hosting core ties the gatekeeper to core's release train. Its `agents` and
-`@cloudflare/think` versions are bounded by core's peer ranges, so a dependency round
-here follows core's rather than running ahead of it, and it depends on core from the
-registry — a git ref is temporary, as it is everywhere in the train.
-
-The agent side lives in a separate workspace (`dev-agents`: `core`, `plugins`,
-`starter`). `g2a-protocol` is a submodule of both, pinned independently — each records
-what was green for its own side, so the two pins may legitimately differ.
+The gates built on this side live outside the workspace, and none is
+checked out here. Looping AI's own,
+[`Looping-AI/slack-gate`](https://github.com/Looping-AI/slack-gate), predates
+`gates-core`: it is built on `g2a-protocol` directly and hosts its built-in
+agents on `@dynamicagents/agents-core`. Its own `AGENTS.md` says what that ties it
+to.
 
 ---
 
@@ -33,8 +34,11 @@ what was green for its own side, so the two pins may legitimately differ.
 | ----------------- | ---------- |
 | a value both sides must spell identically | `g2a-protocol` |
 | anything that signs, verifies, fetches, or reads config | the consumer, never the protocol |
-| Slack routing, registration, the A2A crossing | `slack-gatekeeper` |
-| the agent runtime's half of verification | `core`, in the other workspace |
+| what every gate does the same way, whatever its channel | `gates-core` |
+| a capability a gate may or may not have | `gates-plugins` |
+| one gate's channel, routing or registration | that gate's own repository |
+| the agent runtime's half of verification | `agents-core`, in the other workspace |
+| what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |
 
 The test for `g2a-protocol` is two questions, and both must point that way: **must two
@@ -42,7 +46,7 @@ repos spell it identically**, and **can they both import it from somewhere that 
 owns it?** If the second is yes, it belongs there and not here.
 
 The card and endpoint checks stay in the gatekeeper; the verification chain stays in
-core. They are not the same check and must not be made to look like one.
+agents-core. They are not the same check and must not be made to look like one.
 
 ---
 
@@ -82,20 +86,8 @@ HEAD; every submodule url is HTTPS, and SSH is a global `insteadOf` of your own;
 submodule pointer is a known-good combination, and a PR whose only change is a gitlink is
 never opened unprompted. The skill has the why of each.
 
-The `git+ssh://` line for `slackify-markdown` in slack-gatekeeper's `package-lock.json` is
-the lockfile case the skill's section on HTTPS remotes describes: changing it makes things
-worse.
-
 **Verify with `npm run check` in the repo you touched, not `npm test`.** Vitest
-transpiles specs without typechecking them, so a type error passes a green suite. Where
-`wrangler.jsonc` bindings or compat settings moved, run `npm run types` first and commit
-the regenerated `worker-configuration.d.ts` — it is generated but committed, and
-`check` fails when it goes stale.
-
-**`npm run cf`** in `slack-gatekeeper` is a thin Cloudflare API proxy for inspecting the
-deployed Worker — logs, Workflow instances, AI Gateway calls. It reads credentials from a
-gitignored `.cf.env` and redacts them from all output, so the token never lands in shell
-history or in an agent's context. Prefer it to pasting a token anywhere.
+transpiles specs without typechecking them, so a type error passes a green suite.
 
 ---
 
@@ -140,5 +132,5 @@ link, because Claude Code does not announce a skill it never found.
 
 Launch from this directory. Skill discovery walks parent directories only as far as the
 repository root, and each submodule is its own repository root — so a session started
-inside `slack-gatekeeper/` may not see the workspace skills, while one started here sees
+inside `g2a-protocol/` may not see the workspace skills, while one started here sees
 both these and, on demand, each repo's own `AGENTS.md` as you work in it.

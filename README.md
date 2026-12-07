@@ -3,8 +3,8 @@
 **The development environment for the [Dynamic Agents](https://github.com/dynamicagents)
 gates side.**
 
-The gatekeeper and the wire contract it speaks, pinned together at a known-good
-combination, plus the agent skills they share — so a laptop, a cloud session, or a machine
+The gate libraries and the wire contract they speak, pinned together at a
+known-good combination, plus the agent skills they share — so a laptop, a cloud session, or a machine
 that has never seen this project all reach the same place from one clone.
 
 ```bash
@@ -18,12 +18,14 @@ Then launch your agent from this directory.
 | repo | |
 | ---- | --- |
 | [`g2a-protocol`](https://github.com/dynamicagents/g2a-protocol) | the gatekeeper↔agent wire contract |
-| [`slack-gatekeeper`](https://github.com/dynamicagents/slack-gatekeeper) | the Slack-anchored gatekeeper |
+| [`gates-core`](https://github.com/dynamicagents/gates-core) | the mandatory foundation for a gate |
+| [`gates-plugins`](https://github.com/dynamicagents/gates-plugins) | optional composable capabilities for a gate |
+| [`create-dynamicagents`](https://github.com/dynamicagents/create-dynamicagents) | the CLI that scaffolds gates, leaders and agents |
 
-`slack-gatekeeper` hosts its built-in agents on `@dynamicagents/core` and calls them
-across the contract like any remote agent. The agent side is a separate workspace,
+The agent side is a separate workspace,
 [`dev-agents`](https://github.com/dynamicagents/dev-agents), which pins `g2a-protocol`
-too.
+and `create-dynamicagents` too. The gates built on this side, Looping AI's own
+included, live outside both.
 
 [`AGENTS.md`](AGENTS.md) is the working guide. It is symlinked to `CLAUDE.md`, because
 Claude Code reads that name.
