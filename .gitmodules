@@ -2,7 +2,15 @@
 	path = g2a-protocol
 	url = https://github.com/dynamicagents/g2a-protocol.git
 	branch = main
-[submodule "slack-gatekeeper"]
-	path = slack-gatekeeper
-	url = https://github.com/dynamicagents/slack-gatekeeper.git
+[submodule "gates-core"]
+	path = gates-core
+	url = https://github.com/dynamicagents/gates-core.git
+	branch = main
+[submodule "gates-plugins"]
+	path = gates-plugins
+	url = https://github.com/dynamicagents/gates-plugins.git
+	branch = main
+[submodule "create-dynamicagents"]
+	path = create-dynamicagents
+	url = https://github.com/dynamicagents/create-dynamicagents.git
 	branch = main

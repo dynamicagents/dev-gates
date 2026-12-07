@@ -15,9 +15,6 @@
       "Bash(npx vitest:*)",
       "Bash(npx tsc --noEmit)",
       "Bash(npx prettier --write:*)",
-      "Bash(npm run cf -- verify)",
-      "Bash(npm run cf -- logs:*)",
-      "Bash(npm run cf -- wf:*)",
       "Bash(git submodule status)",
       "Bash(git submodule update:*)"
     ]
