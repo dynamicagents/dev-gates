@@ -1,17 +1,17 @@
 # AGENTS.md — the Dynamic Agents gates workspace
 
-The gates half of the system: the foundation a gatekeeper is built on, the
-capabilities a gate composes, and the wire contract that keeps a gatekeeper and
+The gates half of the system: the foundation a gate is built on, the
+capabilities a gate composes, and the wire contract that keeps a gate and
 the agent runtime from drifting apart.
 
 | repo | what it is |
 | ---- | ---------- |
 | [`g2a-protocol`](g2a-protocol/AGENTS.md) | the gatekeeper↔agent wire contract: constants and pure functions, no dependencies |
-| [`gates-core`](gates-core/README.md) | the mandatory foundation: the channel-agnostic gatekeeper machinery on Cloudflare Workers. Not started yet: a README and a license |
+| [`gates-core`](gates-core/README.md) | the mandatory foundation: the channel-agnostic gate machinery on Cloudflare Workers. Not started yet: a README and a license |
 | [`gates-plugins`](gates-plugins/README.md) | optional composable capabilities for a gate. Not started yet, like `gates-core` |
 | [`create-dynamicagents`](create-dynamicagents/AGENTS.md) | the CLI behind `npm create dynamicagents`, which scaffolds gates, leaders and agents |
 
-`g2a-protocol` is the one coupling between a gatekeeper and an agent, and every
+`g2a-protocol` is the one coupling between a gate and an agent, and every
 rule in it — no dependencies above all — holds because both sides of every
 crossing depend on it. The agent side lives in a separate workspace
 ([`dev-agents`](https://github.com/dynamicagents/dev-agents): `agents-core`,
@@ -19,7 +19,7 @@ crossing depend on it. The agent side lives in a separate workspace
 both, pinned independently — each workspace records what was green for its own
 side, so the two pins may legitimately differ.
 
-The gatekeepers built on this side live outside the workspace, and none is
+The gates built on this side live outside the workspace, and none is
 checked out here. Looping AI's own,
 [`Looping-AI/slack-gate`](https://github.com/Looping-AI/slack-gate), predates
 `gates-core`: it is built on `g2a-protocol` directly and hosts its built-in
@@ -34,9 +34,9 @@ to.
 | ----------------- | ---------- |
 | a value both sides must spell identically | `g2a-protocol` |
 | anything that signs, verifies, fetches, or reads config | the consumer, never the protocol |
-| what every gatekeeper does the same way, whatever its channel | `gates-core` |
+| what every gate does the same way, whatever its channel | `gates-core` |
 | a capability a gate may or may not have | `gates-plugins` |
-| one gatekeeper's channel, routing or registration | that gatekeeper's own repository |
+| one gate's channel, routing or registration | that gate's own repository |
 | the agent runtime's half of verification | `agents-core`, in the other workspace |
 | what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |
