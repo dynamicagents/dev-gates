@@ -40,6 +40,7 @@ to.
 | the agent runtime's half of verification | `agents-core`, in the other workspace |
 | what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |
+| whether a change is a patch or a minor | the `releases` skill, from `dev-skills` |
 
 The test for `g2a-protocol` is two questions, and both must point that way: **must two
 repos spell it identically**, and **can they both import it from somewhere that already
@@ -50,16 +51,19 @@ agents-core. They are not the same check and must not be made to look like one.
 
 ---
 
-## A change to `g2a-protocol` is a change to the wire
+## A changed value in `g2a-protocol` is a change to the wire
 
 The two sides do not interoperate across it in either direction — a mismatched claim
 name is a total outage, not a degraded mode. So:
 
-- **Bump the minor**, with `npm version minor`. On 0.x, npm reads `^0.1.0` as `0.1.x`,
-  so a minor is a hard break nobody picks up by accident: someone has to type the new
-  range and notice why.
-- **Ship both consumers in the same release.** There is no ordering where one goes first
-  safely.
+- **A changed value is a minor**, with `npm version minor`. On 0.x, npm reads `^0.1.0`
+  as `0.1.x`, so a minor is a hard break nobody picks up by accident: someone has to
+  type the new range and notice why. Renaming a constant whose string stays the same is
+  a patch, since the build names it and nothing on the wire moves; the `releases` skill
+  has the line between the two.
+- **Ship a changed value to both consumers in the same release.** There is no ordering
+  where one goes first safely. A rename that keeps its string ships to each on its own
+  schedule, since both sides still speak the same wire.
 - **Update `src/claims.spec.ts` by hand.** Those assertions are literals, not references,
   deliberately — importing a constant and asserting it equals itself tests nothing.
   Typing the string twice is the point; the second time is when the cost registers.
@@ -107,7 +111,7 @@ Skills live in `.agents/skills/`, and `.claude/skills/` holds a relative link to
 which is where Claude Code looks. Both are committed, so a clone carries its skills, and
 `skills-lock.json` records where each installed skill came from:
 
-- **`superproject` and `pull-requests`** are authored in
+- **`superproject`, `pull-requests` and `releases`** are authored in
   [`dynamicagents/dev-skills`](https://github.com/dynamicagents/dev-skills), which
   `dev-agents` installs from too. Change one there, never here: the next update overwrites
   this copy.
