@@ -51,7 +51,7 @@ agents-core. They are not the same check and must not be made to look like one.
 
 ---
 
-## A change to `g2a-protocol` is a change to the wire
+## A changed value in `g2a-protocol` is a change to the wire
 
 The two sides do not interoperate across it in either direction — a mismatched claim
 name is a total outage, not a degraded mode. So:
@@ -61,8 +61,9 @@ name is a total outage, not a degraded mode. So:
   type the new range and notice why. Renaming a constant whose string stays the same is
   a patch, since the build names it and nothing on the wire moves; the `releases` skill
   has the line between the two.
-- **Ship both consumers in the same release.** There is no ordering where one goes first
-  safely.
+- **Ship a changed value to both consumers in the same release.** There is no ordering
+  where one goes first safely. A rename that keeps its string ships to each on its own
+  schedule, since both sides still speak the same wire.
 - **Update `src/claims.spec.ts` by hand.** Those assertions are literals, not references,
   deliberately — importing a constant and asserting it equals itself tests nothing.
   Typing the string twice is the point; the second time is when the cost registers.
