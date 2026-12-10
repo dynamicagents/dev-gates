@@ -11,6 +11,10 @@ node_modules/
 # them. This line is for anything that lands at the root.
 .env*
 
+# The cloudflare-inspect skill's credentials: a Cloudflare API token, read from the directory
+# the script runs in. `.env*` does not match it.
+.cf.env
+
 CLAUDE.local.md
 
 # Planning documents, whatever they get called. gitignore has no case-insensitive

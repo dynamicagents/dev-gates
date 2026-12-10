@@ -111,7 +111,7 @@ Skills live in `.agents/skills/`, and `.claude/skills/` holds a relative link to
 which is where Claude Code looks. Both are committed, so a clone carries its skills, and
 `skills-lock.json` records where each installed skill came from:
 
-- **`superproject`, `pull-requests` and `releases`** are authored in
+- **`superproject`, `pull-requests`, `releases` and `cloudflare-inspect`** are authored in
   [`dynamicagents/dev-skills`](https://github.com/dynamicagents/dev-skills), which
   `dev-agents` installs from too. Change one there, never here: the next update overwrites
   this copy.
