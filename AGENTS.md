@@ -19,7 +19,7 @@ A gate implements exactly one channel, as an agent runs exactly one harness.
 rule in it — no dependencies above all — holds because both sides of every
 crossing depend on it. The agent side lives in a separate workspace
 ([`dev-agents`](https://github.com/dynamicagents/dev-agents): `agents-core`,
-`agents-plugins`). `g2a-protocol` and `create-dynamicagents` are submodules of
+`agents-harnesses`, `agents-plugins`). `g2a-protocol` and `create-dynamicagents` are submodules of
 both, pinned independently — each workspace records what was green for its own
 side, so the two pins may legitimately differ.
 
