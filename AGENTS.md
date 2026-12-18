@@ -1,15 +1,19 @@
 # AGENTS.md — the Dynamic Agents gates workspace
 
 The gates half of the system: the foundation a gate is built on, the
-capabilities a gate composes, and the wire contract that keeps a gate and
+channels a gate implements, and the wire contract that keeps a gate and
 the agent runtime from drifting apart.
 
 | repo | what it is |
 | ---- | ---------- |
 | [`g2a-protocol`](g2a-protocol/AGENTS.md) | the gatekeeper↔agent wire contract: constants and pure functions, no dependencies |
 | [`gates-core`](gates-core/README.md) | the mandatory foundation: the channel-agnostic gate machinery on Cloudflare Workers. Not started yet: a README and a license |
-| [`gates-plugins`](gates-plugins/README.md) | optional composable capabilities for a gate. Not started yet, like `gates-core` |
+| [`gates-channels`](gates-channels/README.md) | the channels a gate implements, one subpath each. Not started yet, like `gates-core` |
 | [`create-dynamicagents`](create-dynamicagents/AGENTS.md) | the CLI behind `npm create dynamicagents`, which scaffolds gates, leaders and agents |
+
+A gate implements exactly one channel, as an agent runs exactly one harness.
+`gates-core` defines the contract a channel implements and calls it,
+`gates-channels` holds the channels, and each gate picks one.
 
 `g2a-protocol` is the one coupling between a gate and an agent, and every
 rule in it — no dependencies above all — holds because both sides of every
@@ -35,8 +39,8 @@ to.
 | a value both sides must spell identically | `g2a-protocol` |
 | anything that signs, verifies, fetches, or reads config | the consumer, never the protocol |
 | what every gate does the same way, whatever its channel | `gates-core` |
-| a capability a gate may or may not have | `gates-plugins` |
-| one gate's channel, routing or registration | that gate's own repository |
+| a channel, the same for every gate that implements it | `gates-channels` |
+| which channel one gate implements, its routing or registration | that gate's own repository |
 | the agent runtime's half of verification | `agents-core`, in the other workspace |
 | what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |

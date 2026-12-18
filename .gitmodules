@@ -6,9 +6,9 @@
 	path = gates-core
 	url = https://github.com/dynamicagents/gates-core.git
 	branch = main
-[submodule "gates-plugins"]
-	path = gates-plugins
-	url = https://github.com/dynamicagents/gates-plugins.git
+[submodule "gates-channels"]
+	path = gates-channels
+	url = https://github.com/dynamicagents/gates-channels.git
 	branch = main
 [submodule "create-dynamicagents"]
 	path = create-dynamicagents
