@@ -44,6 +44,7 @@ to.
 | the agent runtime's half of verification | `agents-core`, in the other workspace |
 | what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |
+| how a published package releases: its guards, the publish, the tag | [`devkit`](https://github.com/dynamicagents/devkit) (`.github/workflows/npm-release.yml`), which each package's `release.yml` calls |
 | whether a change is a patch or a minor | the `releases` skill, from `dev-skills` |
 
 The test for `g2a-protocol` is two questions, and both must point that way: **must two
