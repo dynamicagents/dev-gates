@@ -118,7 +118,8 @@ Skills live in `.agents/skills/`, and `.claude/skills/` holds a relative link to
 which is where Claude Code looks. Both are committed, so a clone carries its skills, and
 `skills-lock.json` records where each installed skill came from:
 
-- **`superproject`, `pull-requests`, `releases` and `cloudflare-inspect`** are authored in
+- **`superproject`, `pull-requests`, `releases`, `dependency-round` and `cloudflare-inspect`**
+  are authored in
   [`dynamicagents/dev-skills`](https://github.com/dynamicagents/dev-skills), which
   `dev-agents` installs from too. Change one there, never here: the next update overwrites
   this copy.
@@ -133,9 +134,8 @@ repo's own `AGENTS.md` should grow a third copy of what they already say.
 
 Adding, removing and updating a skill, and why the install names two agents, are the
 `superproject` skill's, under its section on the skills a workspace installs. A dependency
-round updates them: `npx skills check`, then `npx skills update -p -y`, with the updated
-copies and `skills-lock.json` in the round's PR. `npm run check` fails on a skill with no
-link, because Claude Code does not announce a skill it never found.
+round updates them, and how a round goes is the `dependency-round` skill. `npm run check`
+fails on a skill with no link, because Claude Code does not announce a skill it never found.
 
 ---
 
