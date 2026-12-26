@@ -27,8 +27,7 @@ The agent side is a separate workspace,
 and `create-dynamicagents` too. The gates built on this side, Looping AI's own
 included, live outside both.
 
-[`AGENTS.md`](AGENTS.md) is the working guide. It is symlinked to `CLAUDE.md`, because
-Claude Code reads that name.
+[`AGENTS.md`](AGENTS.md) is the working guide.
 
 ---
 
