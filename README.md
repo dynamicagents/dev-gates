@@ -38,8 +38,9 @@ Skills live in `.agents/skills/`, with a link to each in `.claude/skills/`, whic
 Claude Code reads them. Both are committed, so a clone carries its skills, and
 `skills-lock.json` records where each came from. The workspace's own skills are authored in
 [`dev-skills`](https://github.com/dynamicagents/dev-skills): `superproject`, which is how this
-workspace works and the scripts `npm run` calls, and `pull-requests`. The platform skills come
-from Cloudflare's and Vercel's own repositories.
+workspace works and the scripts `npm run` calls, `pull-requests`, `releases`,
+`dependency-round` and `cloudflare-inspect`. The platform skills come from Cloudflare's and
+Vercel's own repositories.
 
 ## Commands
 
