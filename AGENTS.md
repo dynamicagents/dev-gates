@@ -1,14 +1,15 @@
 # AGENTS.md — the Dynamic Agents gates workspace
 
 The gates half of the system: the foundation a gate is built on, the
-adapters that connect a gate to a messaging platform, and the wire contract that
-keeps a gate and the agent runtime from drifting apart.
+adapters that connect a gate to a messaging platform, the agents a gate comes with, and
+the wire contract that keeps a gate and the agent runtime from drifting apart.
 
 | repo | what it is |
 | ---- | ---------- |
 | [`g2a-protocol`](g2a-protocol/AGENTS.md) | the gatekeeper↔agent wire contract: constants and pure functions, no dependencies |
-| [`gates-core`](gates-core/README.md) | the mandatory foundation: the platform-agnostic gate machinery on Cloudflare Workers. Not started yet: a README and a license |
-| [`gates-adapters`](gates-adapters/README.md) | the adapters that connect a gate to a messaging platform, one subpath each. Not started yet, like `gates-core` |
+| [`gates-core`](gates-core/AGENTS.md) | the mandatory foundation: the platform-agnostic gate machinery on Cloudflare Workers |
+| [`gates-adapters`](gates-adapters/AGENTS.md) | the adapters that connect a gate to a messaging platform, one subpath each. Slack's is the only one so far |
+| [`gates-builtins`](gates-builtins/AGENTS.md) | the agents a gate hosts in its own Worker, Agents Admin and onboarding: written once, with one subpath for each adapter's part in them |
 | [`create-dynamicagents`](create-dynamicagents/AGENTS.md) | the CLI behind `npm create dynamicagents`, which scaffolds gates, leaders and agents |
 
 A gate runs exactly one adapter, as an agent runs exactly one harness.
@@ -16,6 +17,11 @@ A gate runs exactly one adapter, as an agent runs exactly one harness.
 `gates-adapters` holds the adapters, and each gate picks one. The **platform** is
 Slack or Teams itself, and a **channel** is only ever a place people post there,
 never the adapter.
+
+**`gates-builtins` is where the gates meet the agent side.** The built-ins are agents, so
+they run on `agents-core` and the `think` harness of `agents-harnesses`, which
+`gates-core` and `gates-adapters` never import. That keeps the agent side's releases out
+of both, and leaves one package here to follow them.
 
 `g2a-protocol` is the one coupling between a gate and an agent, and every
 rule in it — no dependencies above all — holds because both sides of every
@@ -27,10 +33,9 @@ side, so the two pins may legitimately differ.
 
 The gates built on this side live outside the workspace, and none is
 checked out here. Looping AI's own,
-[`Looping-AI/slack-gate`](https://github.com/Looping-AI/slack-gate), predates
-`gates-core`: it is built on `g2a-protocol` directly and hosts its built-in
-agents on `@dynamicagents/agents-core`. Its own `AGENTS.md` says what that ties it
-to.
+[`Looping-AI/slack-gate`](https://github.com/Looping-AI/slack-gate), installs
+`gates-core`, `gates-adapters` and `gates-builtins` from npm, and holds little more than
+its configuration. Its own `AGENTS.md` says what that ties it to.
 
 ---
 
@@ -42,7 +47,8 @@ to.
 | anything that signs, verifies, fetches, or reads config | the consumer, never the protocol |
 | what every gate does the same way, whatever its platform | `gates-core` |
 | an adapter, the same for every gate that runs it | `gates-adapters` |
-| which adapter one gate runs, its routing or registration | that gate's own repository |
+| what Agents Admin or onboarding says and does | `gates-builtins`, in `src/shared/`, or in one adapter's subpath when only that adapter differs |
+| which adapter one gate runs, its built-ins' models, its address and its limits | that gate's own repository |
 | the agent runtime's half of verification | `agents-core`, in the other workspace |
 | what `npm create dynamicagents` asks, or writes into a new project | `create-dynamicagents` |
 | a developer skill, or a script both workspaces run | [`dev-skills`](https://github.com/dynamicagents/dev-skills), then a skills update here |
@@ -77,6 +83,27 @@ name is a total outage, not a degraded mode. So:
 
 A version bump reaching `main` is what ships it: on the first green Test run for a commit
 carrying that version, `release.yml` publishes over OIDC and only then cuts the tag.
+
+---
+
+## The order packages release in
+
+```text
+g2a-protocol  ->  gates-core  ->  gates-adapters  ->  gates-builtins  ->  create-dynamicagents
+     |                                                     ^
+     +------->  agents-core  ->  agents-harnesses  --------+
+```
+
+Each package holds the ones it uses inside one minor, so it goes out only once what its
+range asks for is on npm. `create-dynamicagents` pins what a new project starts on, so it
+goes last. The lower line is [`dev-agents`](https://github.com/dynamicagents/dev-agents)'.
+
+- **A patch of any of them moves only that package.** The ranges after it already admit it.
+- **A minor of any package before `gates-builtins` needs a release of `gates-builtins`**,
+  which widens its range or raises its floor, before a gate can take it. The `releases`
+  skill has the difference. A `gates-core` minor needs one of `gates-adapters` first.
+- **A gate goes last**, and takes everything in one change, since two copies of
+  `gates-core` in one Worker would each keep their own installed gate.
 
 ---
 
