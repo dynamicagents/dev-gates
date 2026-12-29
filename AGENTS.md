@@ -34,8 +34,7 @@ side, so the two pins may legitimately differ.
 The gates built on this side live outside the workspace, and none is
 checked out here. Looping AI's own,
 [`Looping-AI/slack-gate`](https://github.com/Looping-AI/slack-gate), installs
-`gates-core`, `gates-adapters` and `gates-builtins` from npm, and holds little more than
-its configuration. Its own `AGENTS.md` says what that ties it to.
+the gate packages above from npm, and its own `AGENTS.md` says what that ties it to.
 
 ---
 
