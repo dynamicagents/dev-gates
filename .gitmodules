@@ -10,6 +10,10 @@
 	path = gates-adapters
 	url = https://github.com/dynamicagents/gates-adapters.git
 	branch = main
+[submodule "gates-builtins"]
+	path = gates-builtins
+	url = https://github.com/dynamicagents/gates-builtins.git
+	branch = main
 [submodule "create-dynamicagents"]
 	path = create-dynamicagents
 	url = https://github.com/dynamicagents/create-dynamicagents.git

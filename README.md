@@ -20,6 +20,7 @@ Then launch your agent from this directory.
 | [`g2a-protocol`](https://github.com/dynamicagents/g2a-protocol) | the gatekeeper↔agent wire contract |
 | [`gates-core`](https://github.com/dynamicagents/gates-core) | the mandatory foundation for a gate |
 | [`gates-adapters`](https://github.com/dynamicagents/gates-adapters) | the adapters that connect a gate to a messaging platform. Each gate runs one |
+| [`gates-builtins`](https://github.com/dynamicagents/gates-builtins) | the agents a gate comes with: Agents Admin and onboarding |
 | [`create-dynamicagents`](https://github.com/dynamicagents/create-dynamicagents) | the CLI that scaffolds gates, leaders and agents |
 
 The agent side is a separate workspace,
